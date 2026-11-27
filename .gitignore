@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+
+# Episode media and exports never belong in this repository.
+*.wav
+*.mp3
+*.flac
+*.aiff
+*.aif
+*.m4a
+*.ogg
+*.aup
+*.aup3
+*.f32
+export/
