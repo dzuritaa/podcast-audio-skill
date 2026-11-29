@@ -67,3 +67,10 @@ The episode folder needs one interview `.wav` and one `intro outro.mp3`. The
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## GameTalks profile
+
+The separate `gametalks-audio` skill calls this engine with album and artist tag
+defaults. Explicit CLI tags override those defaults. Keep mastering and DSP fixes
+here, then run the shared leveler tests and the GameTalks profile tests. Both skills
+link to their canonical checkouts; do not maintain copied engines per provider.

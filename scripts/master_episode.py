@@ -216,7 +216,7 @@ def render(args, interview, io, intro_end, outro_start, source_stats):
             print(f'Exported: {path}', flush=True)
 
 
-def main():
+def main(*, default_album=None, default_artist=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('episode_dir', type=Path)
     parser.add_argument('--render', action='store_true')
@@ -225,8 +225,8 @@ def main():
     parser.add_argument('--quieter', action='store_true', help='Also export 2 LU quieter')
     parser.add_argument('--output', type=Path, help='New MP3 path; existing files are refused')
     parser.add_argument('--title', help='MP3 title tag; defaults to the interview file name')
-    parser.add_argument('--album', help='MP3 album tag, usually the show name')
-    parser.add_argument('--artist', help='MP3 artist tag, usually the producer')
+    parser.add_argument('--album', default=default_album, help='MP3 album tag, usually the show name')
+    parser.add_argument('--artist', default=default_artist, help='MP3 artist tag, usually the producer')
     parser.add_argument('--no-level-voices', action='store_true', help='Skip riding/compression for already leveled voices')
     args = parser.parse_args()
     if not math.isfinite(args.target_lufs) or not -69 < args.target_lufs < 0:
